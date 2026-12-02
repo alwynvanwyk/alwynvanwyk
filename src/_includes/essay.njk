@@ -1,0 +1,13 @@
+---
+layout: base.njk
+ogType: article
+---
+<article class="essay">
+  <header>
+    <h1>{{ title }}</h1>
+    <p class="meta"><time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time></p>
+  </header>
+{{ content | safe }}
+</article>
+{% include "subscribe.njk" %}
+<p class="back"><a href="/">← {{ site.name }}</a> · <a href="/essays/">All essays</a></p>

@@ -1,0 +1,55 @@
+{%- set pageTitle = (title + " · " + site.name) if title else (site.name + " · " + site.title) -%}
+{%- set pageDescription = description or site.description -%}
+{%- set canonical = page.url | absoluteUrl(site.url) -%}
+<!doctype html>
+<html lang="{{ site.language }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDescription }}">
+    <meta name="author" content="{{ site.name }}">
+    <link rel="canonical" href="{{ canonical }}">
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }} · {{ site.name }}" href="{{ '/feed.xml' | absoluteUrl(site.url) }}">
+    <meta name="color-scheme" content="dark light">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:title" content="{{ title or site.name }}">
+    <meta property="og:description" content="{{ pageDescription }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:type" content="{{ 'article' if ogType == 'article' else 'website' }}">
+    <meta property="og:image" content="{{ '/img/og.png' | absoluteUrl(site.url) }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_GB">
+    {%- if ogType == 'article' and date %}
+    <meta property="article:published_time" content="{{ date | isoDate }}">
+    {%- endif %}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@alwynvanwyk">
+    <meta name="twitter:title" content="{{ title or site.name }}">
+    <meta name="twitter:description" content="{{ pageDescription }}">
+    <meta name="twitter:image" content="{{ '/img/og.png' | absoluteUrl(site.url) }}">
+    <link rel="stylesheet" href="/css/site.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="/">{{ site.name }}</a>
+      <nav aria-label="Site">
+        <a href="/essays/">Essays</a>
+        <a href="/feed.xml">Feed</a>
+        {%- if site.substack %}
+        <a href="{{ site.substack }}">Subscribe</a>
+        {%- endif %}
+      </nav>
+    </header>
+    <main>
+{{ content | safe }}
+    </main>
+    <footer class="site-footer">
+      <p>
+        {%- for profile in site.profiles %}<a href="{{ profile.url }}" rel="me">{{ profile.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+        · <a href="/feed.xml">Feed</a>
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+# Spec Delta
+
+## Purpose
+
+The home page at alwynvanwyk.co.za: who Alwyn is, what he writes, and the way into the latest essays.
+
+## ADDED Requirements
+
+### Requirement: Home page shows a short bio
+The home page SHALL show Alwyn's name and a short bio, taken from a single editable source in the repo, so the bio
+can change without editing templates.
+
+#### Scenario: Bio is shown
+- **WHEN** a visitor opens `/`
+- **THEN** they see Alwyn's name and the current bio text
+
+#### Scenario: Bio is updated
+- **WHEN** the bio source is edited and the site is rebuilt
+- **THEN** the home page shows the new text and no template was changed
+
+### Requirement: Home page lists the latest essays
+The home page SHALL list the five most recent published essays, newest first, each with title, date and a link to
+its page, and SHALL link to the full archive.
+
+#### Scenario: More than five essays
+- **WHEN** seven essays are published
+- **THEN** the home page lists the five newest and a link to `/essays/`
+
+#### Scenario: No essays yet
+- **WHEN** no essay is published
+- **THEN** the home page still shows the bio and no empty list or broken heading appears
+
+### Requirement: Home page links to the feed and profiles
+The home page SHALL link to the Atom feed and to Alwyn's public profiles (at least LinkedIn, X and GitHub).
+
+#### Scenario: Profile links
+- **WHEN** a visitor opens `/`
+- **THEN** they find working links to the feed, LinkedIn, X and GitHub
+
+### Requirement: Readers can subscribe through Substack
+When a Substack address is configured, the home page and every essay page SHALL show a "Subscribe by email" link to
+it. When no address is configured, no subscribe link SHALL appear.
+
+#### Scenario: Substack configured
+- **WHEN** the Substack address is set and the site is built
+- **THEN** the home page and each essay page link to that Substack address
+
+#### Scenario: Substack not set up yet
+- **WHEN** the Substack address is empty and the site is built
+- **THEN** no page shows a subscribe link
+
+### Requirement: GitHub profile card stays separate
+The repo's `README.md` SHALL keep working as the GitHub profile card and SHALL NOT be published as a page on the site.
+
+#### Scenario: README is not served
+- **WHEN** the site is built
+- **THEN** the built site has no page made from `README.md`, and the GitHub profile still shows the README
