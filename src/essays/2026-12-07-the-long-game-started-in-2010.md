@@ -1,8 +1,7 @@
 ---
 title: "The Long Game Started in 2010"
-date: 2026-12-02
+date: 2026-12-07
 description: "In 2010, I was diagnosed with skin cancer."
-draft: true
 ---
 
 In 2010, I was diagnosed with skin cancer.
