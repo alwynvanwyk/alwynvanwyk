@@ -10,7 +10,7 @@ test("home shows the name and the bio", async () => {
   const site = await buildSite();
   try {
     const html = await site.read("index.html");
-    assert.match(html, /<h1>Alwyn van Wyk<\/h1>/);
+    assert.match(html, /<h1 class="visually-hidden">Alwyn van Wyk<\/h1>/);
     assert.match(html, /do right by people and the planet/);
     assert.match(html, /<em>The Long Game<\/em>/, "bio markdown is rendered");
   } finally {

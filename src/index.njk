@@ -5,7 +5,8 @@ eleventyExcludeFromCollections: true
 ---
 {%- set bio %}{% include "bio.md" %}{% endset %}
 <section class="intro">
-  <h1>{{ site.name }}</h1>
+  {#- The header link already shows the name; the h1 stays for screen readers. #}
+  <h1 class="visually-hidden">{{ site.name }}</h1>
   {{ bio | markdown | safe }}
 </section>
 {% include "subscribe.njk" %}
