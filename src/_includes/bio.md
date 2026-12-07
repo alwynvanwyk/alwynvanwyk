@@ -4,5 +4,5 @@ For more than 25 years I've built software, and for the last several I've pointe
 environmental regeneration. In 2018 I founded Younglings Africa, a software apprenticeship that more than 600 young
 South Africans went through. Today I steward The Dignity Project.
 
-Here I write *The Long Game*: a weekly essay on social impact, technology, and doing work that matters, for as long
+Here I write *The Long Game*: a weekly essay on social impact, technology, and doing work that matters for as long
 as we are able to.
