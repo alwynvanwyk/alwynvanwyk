@@ -2,7 +2,7 @@ I care about one thing above most others: using technology to do right by people
 
 For more than 25 years I've built software, and for the last several I've pointed it at social impact and
 environmental regeneration. In 2018 I founded Younglings Africa, a software apprenticeship that more than 600 young
-South Africans went through. Today I steward Greenpill Cape Town.
+South Africans went through. Today I steward The Dignity Project.
 
-Here I write *The Long Game*: a weekly essay on family, meaning, and doing work that matters, for as long as we're
-given.
+Here I write *The Long Game*: a weekly essay on social impact, technology, and doing work that matters, for as long
+as we are able to.
