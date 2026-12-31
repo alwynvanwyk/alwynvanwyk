@@ -74,21 +74,22 @@ test("no subscribe link while Substack is not set up", async () => {
   const site = await buildSite({ essays: ["essays/2026-12-07-first-essay.md"], site: { substack: "" } });
   try {
     for (const page of ["index.html", "essays/first-essay/index.html"]) {
-      assert.doesNotMatch(await site.read(page), /Subscribe/, page);
+      assert.doesNotMatch(await site.read(page), /Subscribe|<iframe/, page);
     }
   } finally {
     await site.cleanup();
   }
 });
 
-test("home and essay pages link to Substack once it is set", async () => {
-  const substack = "https://thelonggame.substack.com";
+test("home and essay pages show the Substack sign-up form and link once it is set", async () => {
+  const substack = "https://example.substack.com/";
   const site = await buildSite({ essays: ["essays/2026-12-07-first-essay.md"], site: { substack } });
   try {
     for (const page of ["index.html", "essays/first-essay/index.html"]) {
       const html = await site.read(page);
       assert.match(html, /Subscribe by email/, page);
-      assert.ok(html.includes(`href="${substack}"`), page);
+      assert.ok(html.includes('href="https://example.substack.com/subscribe"'), page);
+      assert.ok(html.includes('<iframe src="https://example.substack.com/embed"'), page);
     }
   } finally {
     await site.cleanup();

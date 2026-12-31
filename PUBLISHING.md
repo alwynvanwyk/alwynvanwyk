@@ -30,8 +30,21 @@ Essays are written in `long-game/posts/`, one markdown file each (see that folde
 3. **Publish:** delete the `draft: true` line, then commit and push to `main`. The site updates a minute or two
    later.
 
-4. **Share:** post the essay on LinkedIn and paste it into Substack, each with a line linking to the original on
+4. **Share:** post the essay on LinkedIn and on Substack (below), each with a line linking to the original on
    alwynvanwyk.co.za.
+
+## Send an essay by email (Substack)
+
+Substack doesn't pick up new essays by itself, so each one is posted there after it is live on the site:
+
+1. Open the essay on alwynvanwyk.co.za, select from the first paragraph to the last, and copy.
+2. In Substack, create a new post, paste, and add the title. Check that headings, bold and links came across.
+3. Make the first line "First published on alwynvanwyk.co.za", linked to the essay.
+4. Publish to everyone, with email on.
+
+To bring several older essays over at once, use Substack's **Settings → Import/Export → Import posts** and give it
+`https://alwynvanwyk.co.za/feed.xml`. The feed carries every essay in full. Check the result before emailing
+anyone, and don't repeat the import for essays that are already there.
 
 > Anything pushed to GitHub is public, **drafts included**. A draft is hidden from the site, not from the repo.
 > Keep a draft on your machine until it's ready.
@@ -55,7 +68,7 @@ the URL; renaming the file does.
 | What | Where |
 |---|---|
 | Home page bio | `src/_includes/bio.md` |
-| Name, site description, profile links, Substack address | `src/_data/site.json` (set `substack` once the publication exists, and a "Subscribe by email" link appears) |
+| Name, site description, profile links, Substack address | `src/_data/site.json` (set `substack`, such as `https://example.substack.com`, and the sign-up form and subscribe links appear; empty hides them) |
 | Link to the learning journal in the header | `learning` in `src/_data/site.json` (empty hides it) |
 | About page | `src/_includes/about.md`; for the photo, put the file in `src/img/` and set `photo` in `src/_data/site.json` (an empty `src` hides it) |
 | "I steward …" line in the header | `steward` in `src/_data/site.json` (remove it to hide the line) |

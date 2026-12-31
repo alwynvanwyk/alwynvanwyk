@@ -1,3 +1,8 @@
 {%- if site.substack %}
-<p class="subscribe"><a href="{{ site.substack }}">Subscribe by email</a> to get each new essay of <em>{{ site.title }}</em>.</p>
+{%- set substack = site.substack | trimSlash %}
+<section class="subscribe" aria-label="Subscribe by email">
+  <p><a href="{{ substack }}/subscribe">Subscribe by email</a> to get each new essay of <em>{{ site.title }}</em>.</p>
+  {#- Substack's own sign-up form. The link above still works where the frame is blocked. #}
+  <iframe src="{{ substack }}/embed" title="Subscribe to {{ site.title }} on Substack" loading="lazy"></iframe>
+</section>
 {%- endif %}

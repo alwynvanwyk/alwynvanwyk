@@ -45,6 +45,7 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addFilter("isoDate", (date) => new Date(date).toISOString().slice(0, 10));
   eleventyConfig.addFilter("markdown", (text) => md.render(String(text ?? "")));
+  eleventyConfig.addFilter("trimSlash", (url) => String(url ?? "").replace(/\/+$/, ""));
   eleventyConfig.addFilter("head", (arr, n) => (arr || []).slice(0, n));
 
   return {

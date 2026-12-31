@@ -15,7 +15,6 @@ eleventyExcludeFromCollections: true
   </ul>
   {%- endif %}
 </section>
-{% include "subscribe.njk" %}
 {%- set latest = collections.posts | head(5) %}
 {%- if latest.length %}
 <section>
@@ -33,3 +32,4 @@ eleventyExcludeFromCollections: true
 </section>
 {% include "learning-note.njk" %}
 {%- endif %}
+{% include "subscribe.njk" %}

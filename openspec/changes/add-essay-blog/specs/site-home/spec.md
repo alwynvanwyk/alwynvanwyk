@@ -74,16 +74,17 @@ The home page SHALL link to the Atom feed and to Alwyn's public profiles (at lea
 - **THEN** they find working links to the feed, LinkedIn, X and GitHub
 
 ### Requirement: Readers can subscribe through Substack
-When a Substack address is configured, the home page and every essay page SHALL show a "Subscribe by email" link to
-it. When no address is configured, no subscribe link SHALL appear.
+When a Substack address is configured, the home page and every essay page SHALL show Substack's
+sign-up form and a "Subscribe by email" link to its subscribe page. When no address is configured, neither SHALL
+appear.
 
 #### Scenario: Substack configured
 - **WHEN** the Substack address is set and the site is built
-- **THEN** the home page and each essay page link to that Substack address
+- **THEN** the home page and each essay page show the sign-up form and link to that Substack's subscribe page
 
 #### Scenario: Substack not set up yet
 - **WHEN** the Substack address is empty and the site is built
-- **THEN** no page shows a subscribe link
+- **THEN** no page shows a subscribe link or form
 
 ### Requirement: GitHub profile card stays separate
 The repo's `README.md` SHALL keep working as the GitHub profile card and SHALL NOT be published as a page on the site.

@@ -42,7 +42,7 @@
         {%- endif %}
         <a href="/feed.xml">Feed</a>
         {%- if site.substack %}
-        <a href="{{ site.substack }}">Subscribe</a>
+        <a href="{{ site.substack | trimSlash }}/subscribe">Subscribe</a>
         {%- endif %}
       </nav>
       {%- if site.steward %}
