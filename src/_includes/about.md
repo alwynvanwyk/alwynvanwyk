@@ -1,15 +1,24 @@
 I believe in a bright future that we share: one where people live happy lives while doing right by each other and the
-planet.
+planet. I also believe it will take grit and determination to get there.
 
-## What I hope for
+## What it will take
 
-I don't see happiness and doing right as a trade-off. I'd like us to have both, and to have them together.
+Hope is where I start, but it doesn't do the work. A better future is made by people who choose it, set to work on it
+and keep going when it gets hard. Some of what I've tried has worked and some hasn't, and I'm still at it.
 
-It has to be shared, too. The work I find most meaningful gives other people room to grow their own abilities and
-change the direction of their lives.
+I agree with the four principles Adrian Gore sets out in his book
+[*The Four Principles*](https://www.panmacmillan.co.za/authors/adrian-gore/the-four-principles/9780639881706):
 
-Technology is how I help. I've built software for more than 25 years, and I care most about using it to do right by
-people and the planet. I'd like the things I help to build to keep going without me.
+- **Disciplined optimism.** Looking for what is possible is a choice, and it takes more discipline than pessimism.
+- **Focused urgency.** The time we have to make a difference is shorter than it feels.
+- **Declared goals.** Commit to a bold goal and you have something to lose, which keeps you going.
+- **The Pareto tail.** A few big decisions shape most of what follows.
+
+## How I help
+
+I've built software for more than 25 years, and I care most about using it to do right by people and the planet. The
+work I find most meaningful gives other people room to grow their own abilities and change the direction of their
+lives. I'd like the things I help to build to keep going without me.
 
 ## What I'm doing about it
 
@@ -25,5 +34,5 @@ people and the planet. I'd like the things I help to build to keep going without
 
 ## Say hello
 
-If you're hoping for the same kind of future, I'd like to hear from you. Find me on
+If you're working towards the same kind of future, I'd like to hear from you. Find me on
 [LinkedIn](https://www.linkedin.com/in/alwynvanwykyounglingsafrica), or read [my essays](/essays/).
