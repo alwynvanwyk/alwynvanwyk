@@ -163,6 +163,16 @@ hr {
   font-weight: 600;
 }
 
+/* About */
+
+.portrait {
+  display: block;
+  width: 12rem;
+  height: auto;
+  margin: 1.25rem 0 1.5rem;
+  border-radius: 6px;
+}
+
 /* Lists of essays */
 
 .essay-list {

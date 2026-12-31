@@ -12,7 +12,7 @@ test("home greets the visitor and shows the bio", async () => {
     const html = await site.read("index.html");
     assert.match(html, /<h1>Hi, I’m Alwyn\.<\/h1>/);
     assert.match(html, /do right by people and the planet/);
-    assert.match(html, /<em>The Long Game<\/em>/, "bio markdown is rendered");
+    assert.match(html, /<em>Tomorrow Takes Work<\/em>/, "bio markdown is rendered");
   } finally {
     await site.cleanup();
   }
@@ -149,5 +149,21 @@ test("every page header links to Flourish Commons", async () => {
     }
   } finally {
     await site.cleanup();
+  }
+});
+
+test("the About page is linked from the header, and shows a photo only when one is set", async () => {
+  const photo = { src: "/img/me.jpg", alt: "Alwyn van Wyk", width: 960, height: 960 };
+  for (const p of [photo, { ...photo, src: "" }]) {
+    const site = await buildSite({ site: { photo: p } });
+    try {
+      assert.match(await site.read("index.html"), /<nav[^>]*>\s*<a href="\/about\/">About<\/a>/);
+      const about = await site.read("about/index.html");
+      assert.match(about, /<h2>What it will take<\/h2>/, "markdown is rendered");
+      if (p.src) assert.match(about, /<img class="portrait" src="\/img\/me\.jpg" alt="Alwyn van Wyk"/);
+      else assert.doesNotMatch(about, /<img/);
+    } finally {
+      await site.cleanup();
+    }
   }
 });

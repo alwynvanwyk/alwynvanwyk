@@ -5,5 +5,5 @@ environmental regeneration. In 2018 I founded Younglings Africa, a software appr
 young South Africans went through. Today I steward Flourish Commons, home to The Dignity Project, Greenpill Cape
 Town, Logos Circle Cape Town and Bloom Cape Town.
 
-Here I write *The Long Game*: a weekly essay on social impact, technology, and doing work that matters for as long
-as we are able to.
+Here I write *Tomorrow Takes Work*: a weekly essay on social impact, technology, and doing work that matters
+for as long as we are able to.

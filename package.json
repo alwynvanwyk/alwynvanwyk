@@ -2,7 +2,7 @@
   "name": "alwynvanwyk-site",
   "private": true,
   "type": "module",
-  "description": "alwynvanwyk.co.za: home of The Long Game essays",
+  "description": "alwynvanwyk.co.za: home of Tomorrow Takes Work essays",
   "engines": {
     "node": ">=20"
   },
