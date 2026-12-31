@@ -6,10 +6,10 @@ planet. I also believe it will take grit and determination to get there.
 Hope is where I start, but it doesn't do the work. A better future is made by people who choose it, set to work on it
 and keep going when it gets hard.
 
-For me, that has meant learning to support the IXO blockchain. The learning curve was immense, and I lost 10 kilograms
-over one December. On 29 December 2022, after an upgrade went wrong, the chain stopped. I coordinated the response over
-the holidays with help from developers and validators in several teams, and two weeks later it was running again. My
-colleague Shaun Conway wrote up what happened in
+For me, that has meant learning to support the IXO blockchain. The learning curve was immense, and December 2022 was
+so stressful that I lost 10 kilograms. On the 29th, after an upgrade went wrong, the chain stopped. I coordinated the
+response over the holidays with help from developers and validators in several teams, and two weeks later it was running
+again. Shaun Conway, the founder and CEO of IXO World, wrote up what happened in
 [*When a Chain Stops*](https://medium.com/ixo-blog/when-a-chain-stops-966f0071ea5d).
 
 I agree with the four principles Adrian Gore sets out in his book
