@@ -9,7 +9,6 @@ eleventyExcludeFromCollections: true
   <h1 class="visually-hidden">{{ site.name }}</h1>
   {{ bio | markdown | safe }}
 </section>
-{% include "subscribe.njk" %}
 {%- set latest = collections.posts | head(5) %}
 {%- if latest.length %}
 <section>
@@ -25,3 +24,4 @@ eleventyExcludeFromCollections: true
   <p><a href="/essays/">All essays →</a></p>
 </section>
 {%- endif %}
+{% include "subscribe.njk" %}

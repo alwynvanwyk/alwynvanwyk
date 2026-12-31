@@ -73,8 +73,10 @@ the content against `site.url`. Full content goes in each entry, so feed readers
 
 ### Substack link
 `site.json` has a `substack` field, empty until the publication exists. When it is set, the home page and the
-footer of each essay show "Subscribe by email" linking to it. When it is empty, nothing is shown, so there is no
-dead link before launch.
+footer of each essay show Substack's own sign-up form (its `/embed` page in a lazy-loaded frame) under a "Subscribe
+by email" link to its `/subscribe` page. The link still works where the frame is blocked. On the home page this sits
+below the latest essays, because the form is tall. When the field is empty, nothing is shown, so there is no dead
+link before launch.
 
 ### Look
 Plain CSS, about 100 lines. The system font stack, a 34–38em measure, generous line height. Two palettes chosen with
