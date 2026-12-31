@@ -56,6 +56,7 @@ the URL; renaming the file does.
 |---|---|
 | Home page bio | `src/_includes/bio.md` |
 | Name, site description, profile links, Substack address | `src/_data/site.json` (set `substack` once the publication exists, and a "Subscribe by email" link appears) |
+| Link to the learning journal in the header | `learning` in `src/_data/site.json` (empty hides it) |
 | Look | `src/css/site.css` (dark and light palettes at the top) |
 | Link-preview image | `scripts/og-card.html`, then `npm run og-image` to regenerate `src/img/og.png` |
 

@@ -79,3 +79,16 @@ test("home and essay pages link to Substack once it is set", async () => {
     await site.cleanup();
   }
 });
+
+test("the header links to the learning journal only when it is set", async () => {
+  for (const learning of ["https://learning.example.org/", ""]) {
+    const site = await buildSite({ site: { learning } });
+    try {
+      const html = await site.read("index.html");
+      if (learning) assert.ok(html.includes(`<a href="${learning}">Learning</a>`));
+      else assert.doesNotMatch(html, />Learning</);
+    } finally {
+      await site.cleanup();
+    }
+  }
+});
