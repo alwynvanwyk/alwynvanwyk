@@ -5,9 +5,15 @@ eleventyExcludeFromCollections: true
 ---
 {%- set bio %}{% include "bio.md" %}{% endset %}
 <section class="intro">
-  {#- The header link already shows the name; the h1 stays for screen readers. #}
-  <h1 class="visually-hidden">{{ site.name }}</h1>
+  <h1>{{ site.greeting }}</h1>
   {{ bio | markdown | safe }}
+  {%- if site.waysIn.length %}
+  <ul class="ways-in">
+    {%- for way in site.waysIn %}
+    <li><a href="{{ way.url }}">{{ way.label }}</a> {{ way.text }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
 </section>
 {% include "subscribe.njk" %}
 {%- set latest = collections.posts | head(5) %}
@@ -19,6 +25,7 @@ eleventyExcludeFromCollections: true
     <li>
       <a href="{{ post.url }}">{{ post.data.title }}</a>
       <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+      {%- if post.data.description %}<p>{{ post.data.description }}</p>{% endif %}
     </li>
     {%- endfor %}
   </ol>

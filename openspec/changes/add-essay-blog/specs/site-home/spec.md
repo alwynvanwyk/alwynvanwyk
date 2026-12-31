@@ -6,6 +6,14 @@ The home page at alwynvanwyk.co.za: who Alwyn is, what he writes, and the way in
 
 ## ADDED Requirements
 
+### Requirement: Home page greets visitors and offers ways in
+The home page SHALL open with a greeting that includes Alwyn's name, and SHALL show the configured short list of links
+for new visitors after the bio. When no links are configured, no empty list SHALL appear.
+
+#### Scenario: First visit
+- **WHEN** a visitor opens `/`
+- **THEN** they see the greeting first, then the bio, then the links
+
 ### Requirement: Home page shows a short bio
 The home page SHALL show Alwyn's name and a short bio, taken from a single editable source in the repo, so the bio
 can change without editing templates.
@@ -19,8 +27,8 @@ can change without editing templates.
 - **THEN** the home page shows the new text and no template was changed
 
 ### Requirement: Home page lists the latest essays
-The home page SHALL list the five most recent published essays, newest first, each with title, date and a link to
-its page, and SHALL link to the full archive.
+The home page SHALL list the five most recent published essays, newest first, each with title, date, description
+and a link to its page, and SHALL link to the full archive.
 
 #### Scenario: More than five essays
 - **WHEN** seven essays are published
