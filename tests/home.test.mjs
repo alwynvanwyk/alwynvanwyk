@@ -107,3 +107,46 @@ test("the header links to the learning journal only when it is set", async () =>
     }
   }
 });
+
+test("home shows the newest learning note", async () => {
+  const entry = (n, title) =>
+    `<entry><title>${title}</title><link href="https://learning.example.org/${n}.html"/><updated>2026-12-${n}T00:00:00Z</updated></entry>`;
+  const feed = `<feed xmlns="http://www.w3.org/2005/Atom">${entry(10, "Older")}${entry(30, "Using &amp;&amp;")}</feed>`;
+  const site = await buildSite({
+    essays: ["essays/2026-12-07-first-essay.md"],
+    learningFeed: `data:application/xml,${encodeURIComponent(feed)}`,
+  });
+  try {
+    const html = await site.read("index.html");
+    assert.ok(html.includes('<a href="https://learning.example.org/30.html">Using &amp;&amp;</a>'));
+    assert.match(html, /30 December 2026/);
+    assert.doesNotMatch(html, /Older/);
+  } finally {
+    await site.cleanup();
+  }
+});
+
+test("the site still builds without a note when the journal can't be read", async () => {
+  const site = await buildSite({
+    essays: ["essays/2026-12-07-first-essay.md"],
+    learningFeed: "http://127.0.0.1:1/feed.xml",
+  });
+  try {
+    const html = await site.read("index.html");
+    assert.match(html, /First/i);
+    assert.doesNotMatch(html, /Latest learning note/);
+  } finally {
+    await site.cleanup();
+  }
+});
+
+test("every page header links to Flourish Commons", async () => {
+  const site = await buildSite({ essays: ["essays/2026-12-07-first-essay.md"] });
+  try {
+    for (const page of ["index.html", "essays/first-essay/index.html"]) {
+      assert.ok((await site.read(page)).includes('I steward <a href="https://flourishcommons.africa/">Flourish Commons</a>'), page);
+    }
+  } finally {
+    await site.cleanup();
+  }
+});
