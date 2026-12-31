@@ -1,8 +1,8 @@
 # Writing and publishing
 
 This repo is two things: the GitHub profile card (`README.md`) and the website **alwynvanwyk.co.za**, home of
-*The Long Game*. The site is built with [Eleventy](https://www.11ty.dev/) from `src/` and deployed by GitHub Actions
-on every push to `main`.
+*Tomorrow Takes Work*. The site is built with [Eleventy](https://www.11ty.dev/) from `src/` and deployed by GitHub
+Actions on every push to `main`.
 
 ## Publish an essay
 
