@@ -3,6 +3,24 @@
   "title": "The Long Game",
   "description": "Essays by Alwyn van Wyk on social impact, technology, and doing work that matters for as long as we are able to.",
   "url": "https://alwynvanwyk.co.za",
+  "greeting": "Hi, I’m Alwyn.",
+  "waysIn": [
+    {
+      "label": "Read my story",
+      "url": "/essays/the-long-game-started-in-2010/",
+      "text": "to see how I got here."
+    },
+    {
+      "label": "Follow my learning",
+      "url": "https://learning.alwynvanwyk.co.za/",
+      "text": "as I pick up new things."
+    },
+    {
+      "label": "Say hello",
+      "url": "https://www.linkedin.com/in/alwynvanwykyounglingsafrica",
+      "text": "on LinkedIn."
+    }
+  ],
   "language": "en-GB",
   "substack": "",
   "learning": "https://learning.alwynvanwyk.co.za/",

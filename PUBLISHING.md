@@ -25,7 +25,7 @@ Essays are written in `long-game/posts/`, one markdown file each (see that folde
    ```
 
    Open http://localhost:8080. Edit the file in `src/essays/` if needed, for example a sharper `description`
-   (it shows in link previews and the archive).
+   (it shows in link previews, the home page and the archive).
 
 3. **Publish:** delete the `draft: true` line, then commit and push to `main`. The site updates a minute or two
    later.
@@ -55,7 +55,7 @@ anyone, and don't repeat the import for essays that are already there.
 ---
 title: "The Long Game Started in 2010"   # required
 date: 2026-12-07                          # required, YYYY-MM-DD
-description: "One or two sentences."      # used for previews, the archive and the feed
+description: "One or two sentences."      # used for previews, home, the archive and the feed
 draft: true                               # optional; remove to publish
 ---
 ```
@@ -72,6 +72,7 @@ the URL; renaming the file does.
 | Link to the learning journal in the header | `learning` in `src/_data/site.json` (empty hides it) |
 | Look | `src/css/site.css` (dark and light palettes at the top) |
 | Link-preview image | `scripts/og-card.html`, then `npm run og-image` to regenerate `src/img/og.png` |
+| Home page greeting and links for new visitors | `greeting` and `waysIn` in `src/_data/site.json` |
 
 ## Commands
 
