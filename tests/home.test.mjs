@@ -6,15 +6,29 @@ const seven = Object.fromEntries(
   [1, 2, 3, 4, 5, 6, 7].map((n) => [`2026-12-0${n}-essay-${n}.md`, essay(`Essay ${n}`, `2026-12-0${n}`)]),
 );
 
-test("home shows the name and the bio", async () => {
+test("home greets the visitor and shows the bio", async () => {
   const site = await buildSite();
   try {
     const html = await site.read("index.html");
-    assert.match(html, /<h1 class="visually-hidden">Alwyn van Wyk<\/h1>/);
+    assert.match(html, /<h1>Hi, I’m Alwyn\.<\/h1>/);
     assert.match(html, /do right by people and the planet/);
     assert.match(html, /<em>The Long Game<\/em>/, "bio markdown is rendered");
   } finally {
     await site.cleanup();
+  }
+});
+
+test("home offers the ways in, and leaves them out when there are none", async () => {
+  const waysIn = [{ label: "Say hello", url: "https://example.org/hello", text: "any time." }];
+  for (const ways of [waysIn, []]) {
+    const site = await buildSite({ site: { waysIn: ways } });
+    try {
+      const html = await site.read("index.html");
+      if (ways.length) assert.ok(html.includes('<a href="https://example.org/hello">Say hello</a> any time.'));
+      else assert.doesNotMatch(html, /ways-in/);
+    } finally {
+      await site.cleanup();
+    }
   }
 });
 
@@ -24,6 +38,7 @@ test("home lists the five newest essays and links to the archive", async () => {
     const html = await site.read("index.html");
     for (const n of [7, 6, 5, 4, 3]) assert.match(html, new RegExp(`Essay ${n}<`));
     for (const n of [2, 1]) assert.doesNotMatch(html, new RegExp(`Essay ${n}<`));
+    assert.match(html, /<p>About Essay 7\.<\/p>/, "each essay has its description");
     assert.ok(html.indexOf("Essay 7<") < html.indexOf("Essay 3<"), "newest first");
     assert.match(html, /href="\/essays\/"/);
   } finally {
