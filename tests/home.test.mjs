@@ -12,7 +12,7 @@ test("home greets the visitor and shows the bio", async () => {
     const html = await site.read("index.html");
     assert.match(html, /<h1>Hi, I’m Alwyn\.<\/h1>/);
     assert.match(html, /do right by people and the planet/);
-    assert.match(html, /<em>The Long Game<\/em>/, "bio markdown is rendered");
+    assert.match(html, /<em>Tomorrow Takes Work<\/em>/, "bio markdown is rendered");
   } finally {
     await site.cleanup();
   }
