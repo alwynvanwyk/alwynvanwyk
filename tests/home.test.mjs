@@ -150,3 +150,19 @@ test("every page header links to Flourish Commons", async () => {
     await site.cleanup();
   }
 });
+
+test("the About page is linked from the header, and shows a photo only when one is set", async () => {
+  const photo = { src: "/img/me.jpg", alt: "Alwyn van Wyk", width: 960, height: 960 };
+  for (const p of [photo, { ...photo, src: "" }]) {
+    const site = await buildSite({ site: { photo: p } });
+    try {
+      assert.match(await site.read("index.html"), /<nav[^>]*>\s*<a href="\/about\/">About<\/a>/);
+      const about = await site.read("about/index.html");
+      assert.match(about, /<h2>What I hope for<\/h2>/, "markdown is rendered");
+      if (p.src) assert.match(about, /<img class="portrait" src="\/img\/me\.jpg" alt="Alwyn van Wyk"/);
+      else assert.doesNotMatch(about, /<img/);
+    } finally {
+      await site.cleanup();
+    }
+  }
+});

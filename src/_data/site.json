@@ -6,9 +6,9 @@
   "greeting": "Hi, I’m Alwyn.",
   "waysIn": [
     {
-      "label": "Read my story",
-      "url": "/essays/the-long-game-started-in-2010/",
-      "text": "to see how I got here."
+      "label": "Read about me",
+      "url": "/about/",
+      "text": "and the future I hope for."
     },
     {
       "label": "Follow my learning",
@@ -23,6 +23,12 @@
   ],
   "language": "en-GB",
   "substack": "",
+  "photo": {
+    "src": "",
+    "alt": "Alwyn van Wyk",
+    "width": 960,
+    "height": 960
+  },
   "steward": {
     "name": "Flourish Commons",
     "url": "https://flourishcommons.africa/"

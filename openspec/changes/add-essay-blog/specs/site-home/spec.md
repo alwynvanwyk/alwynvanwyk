@@ -51,6 +51,14 @@ site SHALL still build, without the note.
 - **WHEN** the journal's feed can't be read during a build
 - **THEN** the build succeeds and the home page has no learning note section
 
+### Requirement: About page
+The site SHALL have an About page at `/about/`, linked from the header, with text from a single editable source. It
+SHALL show a photo when one is configured, and no broken image when none is.
+
+#### Scenario: No photo yet
+- **WHEN** no photo is configured and the site is built
+- **THEN** the About page shows its text and no image
+
 ### Requirement: Header links to Flourish Commons
 Every page SHALL show an "I steward Flourish Commons" line in the header, linked to its site, while it is configured.
 
