@@ -36,6 +36,9 @@
       <a class="site-name" href="/">{{ site.name }}</a>
       <nav aria-label="Site">
         <a href="/essays/">Essays</a>
+        {%- if site.learning %}
+        <a href="{{ site.learning }}">Learning</a>
+        {%- endif %}
         <a href="/feed.xml">Feed</a>
         {%- if site.substack %}
         <a href="{{ site.substack }}">Subscribe</a>
