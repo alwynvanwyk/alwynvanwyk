@@ -44,6 +44,9 @@
         <a href="{{ site.substack | trimSlash }}/subscribe">Subscribe</a>
         {%- endif %}
       </nav>
+      {%- if site.steward %}
+      <p class="steward">I steward <a href="{{ site.steward.url }}">{{ site.steward.name }}</a></p>
+      {%- endif %}
     </header>
     <main>
 {{ content | safe }}

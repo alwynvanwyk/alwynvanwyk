@@ -70,6 +70,8 @@ the URL; renaming the file does.
 | Home page bio | `src/_includes/bio.md` |
 | Name, site description, profile links, Substack address | `src/_data/site.json` (set `substack`, such as `https://example.substack.com`, and the sign-up form and subscribe links appear; empty hides them) |
 | Link to the learning journal in the header | `learning` in `src/_data/site.json` (empty hides it) |
+| "I steward …" line in the header | `steward` in `src/_data/site.json` (remove it to hide the line) |
+| Latest learning note on the home page | Nothing: it is read from the journal's `feed.xml` whenever the site is built, and the site is rebuilt every morning |
 | Look | `src/css/site.css` (dark and light palettes at the top) |
 | Link-preview image | `scripts/og-card.html`, then `npm run og-image` to regenerate `src/img/og.png` |
 | Home page greeting and links for new visitors | `greeting` and `waysIn` in `src/_data/site.json` |

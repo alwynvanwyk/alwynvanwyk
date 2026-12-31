@@ -6,6 +6,10 @@ on:
   push:
     branches: ["main"]
 
+  # Rebuilds every day at 05:40 in South Africa, so the home page picks up the newest learning note
+  schedule:
+    - cron: "40 3 * * *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 

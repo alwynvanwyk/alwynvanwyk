@@ -13,9 +13,10 @@ export const fixtures = path.join(root, "tests", "fixtures");
  * @param {string[]} [opts.essays] fixture essay paths (relative to tests/fixtures) to use instead of the real ones
  * @param {Record<string, string>} [opts.generated] extra essays as { fileName: content }
  * @param {object} [opts.site] overrides merged into src/_data/site.json
+ * @param {string} [opts.learningFeed] address of a learning journal feed; empty means none, so tests stay offline
  * @returns {Promise<{ out: string, read: (p: string) => Promise<string>, exists: (p: string) => boolean, files: () => Promise<string[]>, cleanup: () => Promise<void> }>}
  */
-export async function buildSite({ essays = [], generated = {}, site } = {}) {
+export async function buildSite({ essays = [], generated = {}, site, learningFeed = "" } = {}) {
   // Eleventy only finds folder data files (essays.11tydata.js) for input inside the project,
   // so each test build gets a git-ignored folder under .test-build/, passed as relative paths.
   await mkdir(path.join(root, ".test-build"), { recursive: true });
@@ -38,6 +39,7 @@ export async function buildSite({ essays = [], generated = {}, site } = {}) {
     await writeFile(sitePath, JSON.stringify({ ...current, ...site }));
   }
 
+  process.env.LEARNING_FEED = learningFeed;
   process.env.SITE_INPUT = input;
   process.env.SITE_OUTPUT = path.relative(root, out);
   const elev = new Eleventy(input, path.relative(root, out), {
@@ -50,6 +52,7 @@ export async function buildSite({ essays = [], generated = {}, site } = {}) {
     await rm(work, { recursive: true, force: true });
     throw err;
   } finally {
+    delete process.env.LEARNING_FEED;
     delete process.env.SITE_INPUT;
     delete process.env.SITE_OUTPUT;
   }
