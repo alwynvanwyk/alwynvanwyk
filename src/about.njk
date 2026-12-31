@@ -1,0 +1,14 @@
+---
+layout: base.njk
+title: About
+description: Alwyn van Wyk on a bright, shared future, and the work he does towards it.
+permalink: /about/
+---
+{%- set about %}{% include "about.md" %}{% endset %}
+<article class="about">
+  <h1>About me</h1>
+  {%- if site.photo.src %}
+  <img class="portrait" src="{{ site.photo.src }}" alt="{{ site.photo.alt }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}">
+  {%- endif %}
+  {{ about | markdown | safe }}
+</article>

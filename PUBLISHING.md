@@ -57,6 +57,7 @@ the URL; renaming the file does.
 | Home page bio | `src/_includes/bio.md` |
 | Name, site description, profile links, Substack address | `src/_data/site.json` (set `substack` once the publication exists, and a "Subscribe by email" link appears) |
 | Link to the learning journal in the header | `learning` in `src/_data/site.json` (empty hides it) |
+| About page | `src/_includes/about.md`; for the photo, put the file in `src/img/` and set `photo` in `src/_data/site.json` (an empty `src` hides it) |
 | "I steward …" line in the header | `steward` in `src/_data/site.json` (remove it to hide the line) |
 | Latest learning note on the home page | Nothing: it is read from the journal's `feed.xml` whenever the site is built, and the site is rebuilt every morning |
 | Look | `src/css/site.css` (dark and light palettes at the top) |
