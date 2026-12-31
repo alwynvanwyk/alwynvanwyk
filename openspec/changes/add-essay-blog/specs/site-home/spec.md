@@ -38,6 +38,26 @@ and a link to its page, and SHALL link to the full archive.
 - **WHEN** no essay is published
 - **THEN** the home page still shows the bio and no empty list or broken heading appears
 
+### Requirement: Home page shows the latest learning note
+The home page SHALL show the title and date of the newest note in the learning journal's feed, linked to the note. The
+site SHALL be rebuilt daily so a new note appears without a change in this repo. When the feed can't be read, the
+site SHALL still build, without the note.
+
+#### Scenario: New note
+- **WHEN** a note is added to the learning journal and the site is next built
+- **THEN** the home page shows that note
+
+#### Scenario: Journal unreachable
+- **WHEN** the journal's feed can't be read during a build
+- **THEN** the build succeeds and the home page has no learning note section
+
+### Requirement: Header links to Flourish Commons
+Every page SHALL show an "I steward Flourish Commons" line in the header, linked to its site, while it is configured.
+
+#### Scenario: Header line
+- **WHEN** a visitor opens any page
+- **THEN** the header shows the line and its link
+
 ### Requirement: Home page links to the feed and profiles
 The home page SHALL link to the Atom feed and to Alwyn's public profiles (at least LinkedIn, X and GitHub).
 

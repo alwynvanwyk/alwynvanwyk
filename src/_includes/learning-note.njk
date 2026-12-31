@@ -1,0 +1,12 @@
+{%- if learningNote %}
+<section>
+  <h2>Latest learning note</h2>
+  <ul class="essay-list">
+    <li>
+      <a href="{{ learningNote.url }}">{{ learningNote.title }}</a>
+      <time datetime="{{ learningNote.date | isoDate }}">{{ learningNote.date | readableDate }}</time>
+    </li>
+  </ul>
+  <p><a href="{{ site.learning }}">All notes →</a></p>
+</section>
+{%- endif %}
